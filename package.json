@@ -7,11 +7,21 @@
     "build": "turbo run build",
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
-    "format": "prettier -w ."
+    "format": "prettier -w .",
+    "prepare": "husky install"
   },
   "devDependencies": {
     "prettier": "^3.3.3",
     "turbo": "^2.1.0",
-    "typescript": "^5.6.3"
+   "typescript": "^5.6.3",
+   "eslint": "^8.57.0",
+    "@typescript-eslint/eslint-plugin": "^7.18.0",
+    "@typescript-eslint/parser": "^7.18.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-react": "^7.35.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "husky": "^9.1.6",
+    "lint-staged": "^15.2.9"
   }
 }
