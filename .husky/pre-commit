@@ -1,5 +1,13 @@
+# from repo root
+mkdir -p .husky
+cat > .husky/pre-commit <<'EOF'
 #!/usr/bin/env sh
 . "$(dirname -- "$0")/_/husky.sh"
 
+# Run prettier/eslint only on staged files via lint-staged
 pnpm lint-staged
+EOF
 
+# make it executable + ensure hooks installed
+chmod +x .husky/pre-commit
+pnpm prepare

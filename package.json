@@ -8,7 +8,8 @@
     "lint": "turbo run lint",
     "typecheck": "turbo run typecheck",
     "format": "prettier -w .",
-    "prepare": "husky install"
+     "format:check": "prettier -c .",
+                "prepare": "husky install"
   },
   "devDependencies": {
     "prettier": "^3.3.3",
