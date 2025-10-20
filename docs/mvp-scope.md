@@ -1,6 +1,7 @@
 # MVP Scope
 
 ## In
+
 - Sign up / Sign in (JWT + refresh)
 - Profiles & presence
 - 1:1 chat with history & pagination
@@ -10,7 +11,9 @@
 - Web app
 
 ## Out (Phase II)
+
 - Group calls (SFU), recordings, PSTN, RN full GA
 
 ## Non-functional
+
 - TLS everywhere, rate limiting, basic SLOs

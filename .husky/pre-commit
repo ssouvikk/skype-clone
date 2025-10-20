@@ -1,5 +1,1 @@
-#!/usr/bin/env sh
-. "$(dirname -- "$0")/_/husky.sh"
-
-# Run Prettier/ESLint on staged files only
-pnpm lint-staged
+pnpm format

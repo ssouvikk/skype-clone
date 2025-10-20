@@ -7,9 +7,9 @@ client.collectDefaultMetrics();
 
 @Controller()
 export class MetricsController {
-  @Get("/metrics")
-  async metrics(@Res() reply: FastifyReply) {
-    const body = await client.register.metrics();
-    reply.header("Content-Type", client.register.contentType).send(body);
-  }
+	@Get("/metrics")
+	async metrics(@Res() reply: FastifyReply) {
+		const body = await client.register.metrics();
+		reply.header("Content-Type", client.register.contentType).send(body);
+	}
 }

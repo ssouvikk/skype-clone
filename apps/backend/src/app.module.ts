@@ -3,8 +3,8 @@ import { HealthController } from "./health.controller";
 import { MetricsController } from "./metrics.controller";
 
 @Module({
-  imports: [],
-  controllers: [HealthController, MetricsController],
-  providers: [],
+	imports: [],
+	controllers: [HealthController, MetricsController],
+	providers: [],
 })
 export class AppModule {}
