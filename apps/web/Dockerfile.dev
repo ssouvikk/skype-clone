@@ -1,0 +1,18 @@
+# apps/web/Dockerfile.dev
+# Development image for web (vite dev)
+FROM node:20-alpine
+
+RUN corepack enable && corepack prepare pnpm@9.0.0 --activate
+
+WORKDIR /repo
+
+COPY package.json pnpm-workspace.yaml ./
+COPY apps/web/package.json ./apps/web/package.json
+COPY packages ./packages
+
+RUN pnpm install
+
+ENV NODE_ENV=development
+EXPOSE 5173
+
+CMD ["pnpm", "--filter", "@apps/web", "dev"]

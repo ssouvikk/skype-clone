@@ -1,0 +1,22 @@
+# apps/backend/Dockerfile.dev
+# Development image for backend (pnpm + nest watch)
+FROM node:20-alpine
+
+# Enable corepack and prepare pnpm v9
+RUN corepack enable && corepack prepare pnpm@9.0.0 --activate
+
+WORKDIR /repo
+
+# copy workspace manifests to leverage layer cache for deps
+COPY package.json pnpm-workspace.yaml ./
+COPY apps/backend/package.json ./apps/backend/package.json
+COPY packages ./packages
+
+# install deps (workspace-aware). keep dev deps for watch
+RUN pnpm install
+
+ENV NODE_ENV=development
+EXPOSE 4000
+
+# Use monorepo-filtered dev script (uses nest start --watch)
+CMD ["pnpm", "--filter", "@apps/backend", "dev"]

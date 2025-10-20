@@ -1,0 +1,36 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: ./apps/backend/Dockerfile.dev
+    container_name: dev_backend
+    volumes:
+      - ./:/repo:cached
+      # keep container-local node_modules so host doesn't override
+      - /repo/node_modules
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=development
+      - PORT=4000
+      # add other envs (DB URLs) via .env or environment section
+    depends_on:
+      - mongo
+      - redis
+      - minio
+
+  web:
+    build:
+      context: .
+      dockerfile: ./apps/web/Dockerfile.dev
+    container_name: dev_web
+    volumes:
+      - ./:/repo:cached
+      - /repo/node_modules
+    ports:
+      - "5173:5173"
+    environment:
+      - NODE_ENV=development
+    command: ["pnpm", "--filter", "@apps/web", "dev"]
+    depends_on:
+      - backend
