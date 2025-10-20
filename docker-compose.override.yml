@@ -1,3 +1,5 @@
+version: "3.9"
+
 services:
   backend:
     build:
@@ -5,15 +7,22 @@ services:
       dockerfile: ./apps/backend/Dockerfile.dev
     container_name: dev_backend
     volumes:
-      - ./:/repo:cached
-      # keep container-local node_modules so host doesn't override
-      - /repo/node_modules
+      # Mount only the backend app source so HMR sees changes.
+      - ./apps/backend:/repo/apps/backend
+      # Mount shared packages if you use /packages in repo
+      - ./packages:/repo/packages:cached
+      # Mount top-level manifests read-only so container can resolve workspace
+      - ./package.json:/repo/package.json:ro
+      - ./pnpm-lock.yaml:/repo/pnpm-lock.yaml:ro
+      # Persist node_modules inside a named volume so host doesn't overwrite it
+      - backend_node_modules:/repo/node_modules
     ports:
       - "4000:4000"
     environment:
       - NODE_ENV=development
       - PORT=4000
-      # add other envs (DB URLs) via .env or environment section
+      # polling rarely needed on Linux; keep if you face missed events:
+      - CHOKIDAR_USEPOLLING=false
     depends_on:
       - mongo
       - redis
@@ -25,12 +34,19 @@ services:
       dockerfile: ./apps/web/Dockerfile.dev
     container_name: dev_web
     volumes:
-      - ./:/repo:cached
-      - /repo/node_modules
+      - ./apps/web:/repo/apps/web
+      - ./packages:/repo/packages:cached
+      - ./package.json:/repo/package.json:ro
+      - ./pnpm-lock.yaml:/repo/pnpm-lock.yaml:ro
+      - web_node_modules:/repo/node_modules
     ports:
       - "5173:5173"
     environment:
       - NODE_ENV=development
-    command: ["pnpm", "--filter", "@apps/web", "dev"]
+      - CHOKIDAR_USEPOLLING=false
     depends_on:
       - backend
+
+volumes:
+  backend_node_modules:
+  web_node_modules:
