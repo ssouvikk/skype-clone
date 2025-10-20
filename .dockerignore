@@ -1,0 +1,11 @@
+# file: .dockerignore
+# lines: 1-10
+# sha: add-dockerignore
+node_modules
+dist
+build
+.vite
+.env
+.env.local
+pnpm-lock.yaml
+.git
